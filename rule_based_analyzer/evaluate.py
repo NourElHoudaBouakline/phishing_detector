@@ -29,8 +29,8 @@ def mean (values):
      return s/j
 
 if __name__== "__main__":
-     phishing=score_file("data/phishing_urls.txt")
-     legit=score_file("data/legit_urls.txt")
+     phishing=score_file("rule_based_analyzer/data/phishing_urls.txt")
+     legit=score_file("rule_based_analyzer/data/legit_urls.txt")
 
      phishing_scores = [score for url, score, reasons in phishing]
      legit_scores = [score for url, score, reasons in legit]

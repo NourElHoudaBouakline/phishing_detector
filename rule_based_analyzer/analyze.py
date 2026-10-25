@@ -93,14 +93,14 @@ def rule_key_words(url):
 
 # Each rule is paired with its weight
 RULES = [
-    (rule_url_length,5),
-    (rule_has_at_symbol, 8),
-    (rule_subdomain_depth,6),
-    (rule_digits,4),
-    (rule_many_hyphens, 6),
-    (rule_ip_adresse,8),
-    (rule_no_http,3),
-    (rule_key_words,6)
+    (rule_url_length,5, "weak"),
+    (rule_has_at_symbol, 8, "strong"),
+    (rule_subdomain_depth,6, "strong"),
+    (rule_digits,4, "weak"),
+    (rule_many_hyphens, 6, "strong"),
+    (rule_ip_adresse,8, "strong"),
+    (rule_no_http,3, "weak" ),
+    (rule_key_words,6, "strong"),
 ]
 
 
@@ -108,17 +108,20 @@ def check_url(url):
     url = url.strip()
     score = 0
     reasons = []
-
-    for rule, weight in RULES:
+    domain_suffix=tldextract.extract(url).domain+"." + tldextract.extract(url).suffix
+    trusted_domain=(domain_suffix in ["google.com","amazonaws.com","facebook.com","googleapis.com","azure.com","office.com","microsoftonline.com","cloudfront.net","whatsapp.net","x.com","bing.com","netflix.com","icloud.com","skype.com","yahoo.com","zoom.us","spotify.com","reddit.com","wordpress.com","mozilla.org","roblox.com","tiktokcdn.com","tiktok.com","adobe.com","dns-parking.com","paypal.com","telegram.org","samsungcloud.com"])
+    for rule, weight,kind in RULES:
+        if trusted_domain and kind == "weak": 
+            break
         reason = rule(url)
-        if reason:                      
-            score += weight
-            reasons.append(reason)
+        if reason:
+                score += weight
+                reasons.append(reason)
 
     return {"url": url, "score": min(score, 100), "reasons": reasons}
 #the first if is for  when FastAPI runs my code(analyzer.py) the wrapped code will not run (it is just for test)
 if __name__ == "__main__":
-    with open("data/debug.txt", "r",encoding="UTF-8") as f:
+    with open("rule_based_analyzer/data/debug.txt", "r",encoding="UTF-8") as f:
         for line in f:
             url=line.strip()
             if not url:

@@ -1,2 +1,3 @@
-phishing_urls --> source:https://phishtank.net/
-features choice --> source: https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1308634/full
+phishing_urls --> source:https://phishtank.net/ 7/10/2026
+features choice --> source: https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1308634/full 7/10/2026
+trusted registred domains --> source: https://tranco-list.eu/list/GQ32K/1000000 (list from 25 September 2026 to 24 October 2026 (30 days))
