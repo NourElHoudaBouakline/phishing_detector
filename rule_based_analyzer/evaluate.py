@@ -1,5 +1,5 @@
 from analyze import check_url
-high=6
+high=14
 def load_urls(path):
     urls=[]
     with open(path, "r",encoding="UTF-8") as f:
