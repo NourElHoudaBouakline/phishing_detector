@@ -3,9 +3,15 @@ import tldextract
 import ipaddress
 # the re library stands for regular expression (it treats not the exact text but a generic form of it check the use u will understand)
 import re
+from normalize_urls import (
+    normalize_url,
+    InvalidURLError,
+)
 
 def rule_url_length(url):
     hostname=urlparse(url).hostname
+    if not hostname:
+        return None
     if (len(hostname)>=80):
         return "the Url length is too long from the standard URLs"
     return None
@@ -149,7 +155,17 @@ def rule_brand_placement(url):
                 return f"'{part}' looks like the brand '{brand}' but is not the real site."
     return None
             
-         
+#get the suspicious tlds
+with open("rule_based_analyzer/data/suspicious_tlds.txt", "r",encoding="UTF-8") as f:
+     TLDS = [line.strip().lower() for line in f if line.strip()]
+def rule_suspicious__tld(url):
+    suffix=tldextract.extract(url).suffix.lower()
+    #the last label only
+    tld=suffix.split(".")[-1]
+    if tld in TLDS:
+             return f"The domain ends in '.{tld}', an extension often used for abusive sites."
+    return None
+    
             
         
         
@@ -168,12 +184,13 @@ RULES = [
     (rule_no_http,3, "weak" ),
     (rule_key_words,4, "weak"),
     (rule_brand_placement,9,"strong"),
-    (rule_brand_lookalike,9,"strong")
+    (rule_brand_lookalike,9,"strong"),
+    (rule_suspicious__tld,3,"weak")
 ]
 
 
 def check_url(url):
-    url = url.strip()
+    url = normalize_url(url)
     score = 0
     reasons = []
     domain_suffix=tldextract.extract(url).domain+"." + tldextract.extract(url).suffix

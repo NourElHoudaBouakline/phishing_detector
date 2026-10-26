@@ -2,3 +2,5 @@ phishing_urls --> source:https://phishtank.net/ 7/10/2026
 features choice --> source: https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1308634/full 7/10/2026
 trusted registred domains --> source: https://tranco-list.eu/list/GQ32K/1000000 (list from 25 September 2026 to 24 October 2026 (30 days))
 The Levenshtein Distance concept for detecting lookalike brands --> https://youtu.be/MiqoA-yF-0M (25/10/2026)
+suspicious tlds --> sources : https://www.cybercrimeinfocenter.org/spam-activity-quarter-over-quarter-tlds-december-february-2026
+                            https://www.spamhaus.org/reputation-statistics/cctlds/phishing/ (26/10/2026)
