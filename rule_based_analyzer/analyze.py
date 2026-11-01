@@ -173,7 +173,7 @@ def rule_suspicious__tld(url):
 
 
 
-# Each rule is paired with its weight
+# Each rule is paired with its weight and kind
 RULES = [
     (rule_url_length,5, "weak"),
      (rule_many_hyphens, 5, "weak"),

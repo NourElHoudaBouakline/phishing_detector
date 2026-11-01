@@ -21,8 +21,8 @@ def load_domains(path):
 # Load the three datasets
 val_legit = load_domains("rule_based_analyzer/data/validation/legit.txt")
 val_phishing = load_domains("rule_based_analyzer/data/validation/phish.txt")
-train_phishing = load_domains("rule_based_analyzer/data/train/phishing_urls.txt")
-train_legit = load_domains("rule_based_analyzer/data/train/legit_urls.txt")
+train_phishing = load_domains("rule_based_analyzer/data/train/phish.txt")
+train_legit = load_domains("rule_based_analyzer/data/train/legit.txt")
 
 
 test_legit = load_domains("rule_based_analyzer/data/test/legit.txt")
