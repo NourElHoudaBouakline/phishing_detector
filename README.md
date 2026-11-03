@@ -3,9 +3,8 @@
 
 A mobile application for detecting phishing urls, The idea: A Flutter application where the user enters a URL  → the backend analyzes it → an AI/ML model + security rules determine the risk → the app explains why it is suspicious.
 
-
-
-
+#
+### Table of versions for the analyzer 
 
 | Version | Mean Phishing | Mean Legit | Phishing Missed | False Alarms |
 | :--- | :---: | :---: | :---: | :---: |
