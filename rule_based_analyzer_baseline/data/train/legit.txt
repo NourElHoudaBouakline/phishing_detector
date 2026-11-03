@@ -1,0 +1,17 @@
+https://www.google.com/search?q=not+phishy+urls&ie=UTF-8
+https://www.google.com/search?q=google+icons
+https://awsacademy.instructure.com/courses/193201/modules/items/19125369
+https://www.python.org/
+https://www.mosaiquefm.net/
+https://www.bct.gov.tn/bct/siteprod/index.jsp
+https://famma-dhaw.com/
+https://tn.tunisiebooking.com/
+https://www.proxym-group.com/internship-book/
+https://pfebooks.com/catalogue/
+https://github.com/bradtraversy/fastapi-issue-tracker/blob/main/docs/crash_course.md
+https://www.facebook.com/login/
+https://login.microsoftonline.com/
+https://doc-0k-94-apps-viewer.googleusercontent.com/
+https://accounts.google.com/ServiceLogin?continue=https://www.google.com/
+https://www.paypal.com/signin
+http://neverssl.com

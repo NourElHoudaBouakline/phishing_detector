@@ -1,0 +1,6 @@
+tldextract
+fastapi
+httpx
+pytest
+urllib
+uvicorn
