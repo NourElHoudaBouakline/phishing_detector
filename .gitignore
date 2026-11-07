@@ -1,4 +1,7 @@
+#python
 ml-env/
 __pycache__/
 *.pyc
 .env
+#dataset files
+ML_model/data/
