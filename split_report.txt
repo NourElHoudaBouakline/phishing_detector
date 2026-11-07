@@ -1,0 +1,30 @@
+Dataset Split Report
+====================
+
+Dataset: Phishing URL Dataset
+
+1. Dataset Sizes
+----------------
+Original dataset: number of rows= 235795
+Training set: number of rows= 188290
+Validation set: number of rows= 23536
+Test set: number of rows= 23536
+
+2. Class Distribution
+---------------------
+Training phishing rate: 0.427054
+Training legitimate rate: 0.572946
+
+Validation phishing rate: 0.427048
+Validation legitimate rate: 0.572952
+
+Test phishing rate: 0.427048
+Test legitimate rate: 0.572952 
+
+3. Reproducibility
+------------------
+Random seed: 42
+Python version: 3.14.8
+Pandas version:  3.1.1
+NumPy version: 2.5.4
+Scikit-learn version: 1.9.1

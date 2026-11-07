@@ -4,3 +4,8 @@ httpx
 pytest
 urllib
 uvicorn
+pandas
+numpy
+matplotlib
+seaborn 
+scikit-learn
