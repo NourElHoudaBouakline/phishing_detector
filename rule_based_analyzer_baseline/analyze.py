@@ -8,7 +8,7 @@ from .normalize_urls import (
     InvalidURLError,
 )
 
-def rule_url_length(url):
+def rule_hostname_length(url):
     hostname=urlparse(url).hostname
     if not hostname:
         return None
@@ -67,7 +67,7 @@ def rule_has_at_symbol(url):
         return "The address contains an @ symbol, so the real site is the part after it."
     return None
 
-def rule_no_http(url):
+def rule_no_https(url):
     scheme=urlparse(url).scheme
     if(scheme!="https"):
         return "The site doesn't use https scheme"
@@ -166,22 +166,16 @@ def rule_suspicious__tld(url):
              return f"The domain ends in '.{tld}', an extension often used for abusive sites."
     return None
     
-            
-        
-        
-
-
-
 
 # Each rule is paired with its weight and kind
 RULES = [
-    (rule_url_length,5, "weak"),
+    (rule_hostname_length,5, "weak"),
      (rule_many_hyphens, 5, "weak"),
     (rule_subdomain_depth,4, "weak"),
     (rule_digits,4, "weak"),
     (rule_ip_adresse,7, "strong"),
     (rule_has_at_symbol,7, "strong"),
-    (rule_no_http,3, "weak" ),
+    (rule_no_https,3, "weak" ),
     (rule_key_words,4, "weak"),
     (rule_brand_placement,9,"strong"),
     (rule_brand_lookalike,9,"strong"),
