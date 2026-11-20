@@ -10,6 +10,7 @@ class AnalyzeRequest(BaseModel):
     
 
 class AnalyzeResponse(BaseModel):
+    
     #url : identifies the analyzed URL
     url: str
     #score: Represents the phishing score
@@ -18,4 +19,17 @@ class AnalyzeResponse(BaseModel):
     level: str
     # reasons:explains why the score was assigned
     reasons: list[str]
+    
+    # ML model results
+    prediction: str
+    #phishing probability
+    probability: float
+    threshold: float
+    model_name: str
+    model_version: str
+    #the final interpreted risk (low, medium, high)
+    risk_level: str
+    #how the two detectors relate (both, ml_only, rules_only, none)
+    agreement: str
+   
     

@@ -21,7 +21,7 @@ from rule_based_analyzer_baseline.analyze import (
     rule_brand_placement,
     rule_suspicious__tld,
 )
-
+_EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 
 def rule_to_feature(result):
     """
@@ -72,7 +72,7 @@ def extract_url_features(raw_url):
     path = parsed_url.path or ""
 
     # Extract domain information
-    extracted = tldextract.extract(hostname)
+    extracted = _EXTRACT(hostname)
 
     domain = extracted.domain.lower()
     subdomain = extracted.subdomain.lower()
@@ -196,3 +196,33 @@ def extract_url_features(raw_url):
     })
 
     return features
+# ------------------------------------------------------------
+# Feature groups and fixed column order (the "contract")
+# ------------------------------------------------------------
+SEMANTIC_RULES = ["has_keywords", "brand_lookalike", "brand_placement", "suspicious_tld"]
+
+OTHER_RULES = [
+    "long_hostname_rule", "many_hyphens_rule", "deep_subdomain_rule",
+    "many_digits_rule", "is_ip", "has_at_symbol", "not_https",
+]
+
+NUMERIC = [
+    "url_length", "domain_length", "tld_length", "subdomain_depth",
+    "hyphen_count", "domain_digit_count", "digit_count", "digit_ratio",
+    "letter_count", "letter_ratio", "special_char_count", "dot_count",
+    "path_length", "entropy",
+]
+
+FEATURE_NAMES = SEMANTIC_RULES + OTHER_RULES + NUMERIC   # 4 + 7 + 14 = 25
+
+
+def safe_extract(raw_url):
+    """Return the feature dict, or None if the URL cannot be parsed."""
+    try:
+        return extract_url_features(raw_url)
+    except Exception:
+        return None
+
+
+def to_vector(features):
+    return [features[name] for name in FEATURE_NAMES]

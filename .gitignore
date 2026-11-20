@@ -5,3 +5,17 @@ __pycache__/
 .env
 #dataset files
 ML_model/data/
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Experimental ML models they work great with the data set
+ML_model/models/char_tfidf_logistic_regression.joblib
+ML_model/models/logistic_regression.joblib
+ML_model/models/random_forest.joblib
+
+#results for the Experimental ML models + custom model (just for the tests)
+ML_model/results

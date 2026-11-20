@@ -8,7 +8,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 #for this dataset label=1 means legit url and label=0 means phishing url
-df = pd.read_csv("../data/raw/PhiUSIIL_Phishing_URL_Dataset.csv")
+df = pd.read_csv("ML_model/data/raw/PhiUSIIL_Phishing_URL_Dataset.csv")
 
 #display the dimensions of the dataset
 print("====Dataset shape====")
@@ -66,6 +66,6 @@ print("URLs without scheme:", (~has_scheme).sum())
 # The is no conflicting urls so we can drop the duplicates and keep the first occurrence
 cleaned_df = df.drop_duplicates(subset="URL", keep="first")
 cleaned_df.to_csv(
-    "../data/processed/cleaned_dataset.csv",
+    "ML_model/data/processed/cleaned_dataset.csv",
     index=False
 )

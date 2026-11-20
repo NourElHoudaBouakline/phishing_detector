@@ -20,3 +20,14 @@ LineOfCode, LargestLineLength, HasTitle, Title, DomainTitleMatchScore, URLTitleM
 - FILENAME: dataset metadata, not a model input.
 - HTML-based features: excluded because the model will receive only a URL.
 - label: target variable, not an input feature.
+
+## HTTPS Feature Bias Analysis
+- IsHTTPS accounts for 40.12% of Random Forest feature importance.
+
+- All HTTP URLs in train, validation and test are phishing.
+
+- Removing IsHTTPS decreases Random Forest phishing recall from 99.30% to 99.24%.
+
+-This indicates a dataset limitation and a potential source of optimistic performance.
+
+- IsHTTPS is retained for the current experiments, with the limitation explicitly acknowledged.

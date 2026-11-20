@@ -10,7 +10,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT_DIR))
 
 
-df= pd.read_csv("../data/processed/prepared_dataset.csv")
+df= pd.read_csv("ML_model/data/processed/prepared_dataset.csv")
 #               =======================         the split  80/10/10    ==========
 #features
 X = df[selected_features]
@@ -76,8 +76,8 @@ print(df[selected_features].dtypes)
 
 #create datasets for training, validation, and testing and save them as CSV files in the specified directory
 train_df=df.iloc[train_idx]
-train_df.to_csv("../data/processed/sets/train.csv", index=False)
+train_df.to_csv("ML_model/data/processed/sets/train.csv", index=False)
 val_df=df.iloc[val_idx]                 
-val_df.to_csv("../data/processed/sets/validation.csv", index=False)
+val_df.to_csv("ML_model/data/processed/sets/validation.csv", index=False)
 test_df=df.iloc[test_idx]
-test_df.to_csv("../data/processed/sets/test.csv", index=False)
+test_df.to_csv("ML_model/data/processed/sets/test.csv", index=False)

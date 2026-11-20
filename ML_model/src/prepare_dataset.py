@@ -33,7 +33,7 @@ def main():
 
     from rule_based_analyzer_baseline.normalize_urls import normalize_url
 
-    df= pd.read_csv("../data/processed/cleaned_dataset.csv")
+    df= pd.read_csv("ML_model/data/processed/cleaned_dataset.csv")
 
     # ======== another check before proceeding with feature selection ========
 
@@ -156,7 +156,7 @@ def main():
 
     #move the prepared dataset to the processed folder for future use
     df.to_csv(
-        "../data/processed/prepared_dataset.csv",
+        "ML_model/data/processed/prepared_dataset.csv",
         index=False
     )
 if __name__ == "__main__":
