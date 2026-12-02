@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String baseUrl = 'http://192.168.1.103:8000';
+  static const String baseUrl = 'https://phishing-detector-2l56.onrender.com';
 
   // Send a URL to the backend and receive its analysis.
   Future<Map<String, dynamic>> analyzeUrl(String url) async {
