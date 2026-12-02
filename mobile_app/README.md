@@ -100,11 +100,7 @@ The frontend consumes the following response fields:
 7. The gauge and Risk Analysis card display the analysis results.
 
 
-<p align="center">
-  <img src="docs/result_images/1.png" width="200" />
-  <img src="docs/result_images/2.png" width="200" />
-  <img src="docs/result_images/3.png" width="200" />
-</p>
+
 
 
 ## 6. Project Structure
