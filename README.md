@@ -16,6 +16,18 @@ The goal is to provide an understandable risk assessment and highlight suspiciou
 
 > Mobile-app features are subject to the current implementation status.
 
+
+### Application Screenshots
+
+
+The main interface allows users to enter a URL and start the security analysis.
+
+![PhishGuard Home Screen](docs/result_images/1.png)
+
+![PhishGuard Home Screen](docs/result_images/2.png)
+
+
+
 ## System Architecture
 
 PhishGuard follows a client-server architecture.
