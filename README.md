@@ -21,9 +21,9 @@ The goal is to provide an understandable risk assessment and highlight suspiciou
 
 <div align="center">
 
-<img src="docs/result_images/1.png" width="50%" alt="High risk"/>
+<img src="docs/result_images/1.png" width="40%" alt="High risk"/>
 
-<img src="docs/result_images/2.png" width="50%" alt="low risk"/>
+<img src="docs/result_images/2.png" width="40%" alt="low risk"/>
 
 </div>
 
