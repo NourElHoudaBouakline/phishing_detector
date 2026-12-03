@@ -19,14 +19,13 @@ The goal is to provide an understandable risk assessment and highlight suspiciou
 
 ### Application Screenshots
 
+<div align="center">
 
-The main interface allows users to enter a URL and start the security analysis.
+<img src="docs/result_images/1.png" width="50%" alt="High risk"/>
 
-![PhishGuard Home Screen](docs/result_images/1.png)
+<img src="docs/result_images/2.png" width="50%" alt="low risk"/>
 
-![PhishGuard Home Screen](docs/result_images/2.png)
-
-
+</div>
 
 ## System Architecture
 
